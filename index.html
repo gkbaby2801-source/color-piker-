@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Glow Colour Picker with Heartbeat</title>
+<style>
+  :root {
+    --bg-color: linear-gradient(120deg,#ffffff,#e3f2fd);
+    --text-color:#222;
+    --glow-color:#00bcd4;
+  }
+  body.dark {
+    --bg-color: linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+    --text-color:#fff;
+    --glow-color:#00ffcc;
+  }
+  body.neon {
+    --bg-color: radial-gradient(circle at center,#000010 0%,#000000 100%);
+    --text-color:#00ffcc;
+    --glow-color:#ff00ff;
+  }
+  @keyframes bgMove {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+  }
+  body {
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:var(--bg-color);
+    background-size:400% 400%;
+    animation:bgMove 15s ease infinite;
+    color:var(--text-color);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    transition:all 0.6s ease;
+  }
+  h1 {
+    text-align:center;
+    font-size:2em;
+    text-shadow:0 0 15px var(--glow-color),0 0 30px var(--glow-color);
+    margin-bottom:20px;
+  }
+  .modes {
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+  }
+  .mode-btn {
+    padding:8px 16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:rgba(255,255,255,0.15);
+    color:var(--text-color);
+    box-shadow:0 0 10px var(--glow-color);
+    transition:all 0.3s;
+    font-weight:bold;
+  }
+  .mode-btn:hover {
+    transform:scale(1.1);
+    background:var(--glow-color);
+    color:#fff;
+  }
+  .container {
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    width:90%;
+    max-width:1000px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 0 30px var(--glow-color);
+    transition:all 0.5s;
+  }
+  .left {
+    flex:1;
+    text-align:center;
+  }
+  .hex-box {
+    font-size:1.2rem;
+    border-radius:10px;
+    padding:15px;
+    color:var(--glow-color);
+    background:rgba(0,0,0,0.3);
+    box-shadow:0 0 20px var(--glow-color);
+    display:inline-block;
+    transition:all 0.4s;
+  }
+  .center {
+    flex:1;
+    text-align:center;
+  }
+  .picker-boxes {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:15px;
+  }
+  .color-box {
+    width:45px;height:45px;
+    border-radius:10px;
+    border:2px solid rgba(255,255,255,0.5);
+    cursor:pointer;
+    transition:transform 0.3s, box-shadow 0.3s;
+  }
+  .color-box:hover {
+    transform:scale(1.15);
+    box-shadow:0 0 20px var(--glow-color);
+  }
+  input[type=color] {
+    width:60px;height:60px;
+    border:none;border-radius:50%;
+    cursor:pointer;
+    box-shadow:0 0 20px var(--glow-color);
+    transition:0.3s;
+  }
+  input[type=color]:hover {
+    transform:scale(1.1);
+  }
+  .right {
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+
+  /* Shape + Animations */
+  .shape {
+    width:200px;height:200px;
+    background:var(--glow-color);
+    border-radius:50%;
+    box-shadow:0 0 40px var(--glow-color);
+    animation:float 3s ease-in-out infinite alternate, rotate 6s linear infinite, pulse 1.6s ease-in-out infinite;
+    transition:all 0.6s ease;
+  }
+  @keyframes float {
+    from {transform:translateY(0) scale(1);}
+    to {transform:translateY(-10px) scale(1.05);}
+  }
+  @keyframes rotate {
+    from {transform:rotate(0deg);}
+    to {transform:rotate(360deg);}
+  }
+  @keyframes pulse {
+    0%,100% {box-shadow:0 0 15px var(--glow-color), 0 0 30px var(--glow-color);}
+    50% {box-shadow:0 0 60px var(--glow-color), 0 0 120px var(--glow-color);}
+  }
+
+  /* Shape types */
+  .square {border-radius:20px;}
+  .triangle {
+    width:0;height:0;
+    border-left:100px solid transparent;
+    border-right:100px solid transparent;
+    border-bottom:180px solid var(--glow-color);
+    background:none;box-shadow:none;
+    animation:float 3s ease-in-out infinite alternate, pulse 1.6s ease-in-out infinite;
+  }
+  .diamond {
+    width:150px;height:150px;
+    transform:rotate(45deg);
+    border-radius:10px;
+  }
+  .heart {
+    position:relative;
+    width:120px;height:120px;
+    background:var(--glow-color);
+    transform:rotate(-45deg);
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  .heart::before,.heart::after {
+    content:"";
+    position:absolute;
+    width:120px;height:120px;
+    background:var(--glow-color);
+    border-radius:50%;
+  }
+  .heart::before{top:-60px;left:0;}
+  .heart::after{left:60px;top:0;}
+</style>
+</head>
+<body class="dark">
+<h1>💓 Pulse Glow Colour Picker with Heartbeat 💓</h1>
+
+<div class="modes">
+  <button class="mode-btn" onclick="setMode('light')">🌞 Light</button>
+  <button class="mode-btn" onclick="setMode('dark')">🌚 Dark</button>
+  <button class="mode-btn" onclick="setMode('neon')">⚡ Neon</button>
+</div>
+
+<div class="container">
+  <div class="left">
+    <div class="hex-box" id="hexCode">#00FFCC</div>
+  </div>
+
+  <div class="center">
+    <div class="picker-boxes" id="pickerBoxes"></div>
+    <input type="color" id="colorPicker" value="#00ffcc">
+  </div>
+
+  <div class="right">
+    <div class="shape" id="shapeDisplay"></div>
+  </div>
+</div>
+
+<!-- Heartbeat sound -->
+<audio id="heartbeat" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2021/09/13/audio_9f0d5a11cc.mp3?filename=heartbeat-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const picker=document.getElementById("colorPicker");
+const hexBox=document.getElementById("hexCode");
+const shapeDisplay=document.getElementById("shapeDisplay");
+const pickerBoxes=document.getElementById("pickerBoxes");
+const heartbeat=document.getElementById("heartbeat");
+
+const colors=['#ff0044','#00ffcc','#ffcc00','#00aaff','#ff00ff','#22ff00','#ff8800','#00ffee','#0088ff','#ff5500'];
+const shapes=["circle","square","triangle","diamond","heart"];
+
+colors.forEach(col=>{
+  const box=document.createElement('div');
+  box.className='color-box';
+  box.style.background=col;
+  box.addEventListener('click',()=>{picker.value=col;updateColor(col);});
+  pickerBoxes.appendChild(box);
+});
+
+function randomShape(){return shapes[Math.floor(Math.random()*shapes.length)];}
+
+function updateColor(color){
+  const shape=randomShape();
+  shapeDisplay.className="shape "+shape;
+  hexBox.textContent=color.toUpperCase();
+  document.documentElement.style.setProperty('--glow-color',color);
+
+  if(shape==="triangle"){
+    shapeDisplay.style.borderBottomColor=color;
+    shapeDisplay.style.background="none";
+  } else {
+    shapeDisplay.style.background=color;
+  }
+
+  // Restart heartbeat when color changes
+  heartbeat.pause();
+  heartbeat.currentTime=0;
+  heartbeat.play().catch(()=>{}); // Autoplay fix
+}
+
+picker.addEventListener("input",()=>updateColor(picker.value));
+
+function setMode(mode){
+  document.body.className=mode;
+  if(mode==='light') document.documentElement.style.setProperty('--glow-color','#00bcd4');
+  if(mode==='dark') document.documentElement.style.setProperty('--glow-color','#00ffcc');
+  if(mode==='neon') document.documentElement.style.setProperty('--glow-color','#ff00ff');
+}
+
+updateColor("#00ffcc");
+</script>
+</body>
+</html>
